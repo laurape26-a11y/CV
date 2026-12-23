@@ -28,4 +28,4 @@
 @media(prefers-reduced-motion:reduce){.pg *,.nv *{animation:none!important;transition:none!important}}
 
 .pg .ar>*,.pg .le>*{margin-left:auto;margin-right:auto}.pg .ar>ul,.pg .ar>ol{padding-left:1.2em}
-.mu img,.pg img[width]{height:auto}
+.mu img,.pg img[width]{height:auto}.fi2 img,.ym img{height:clamp(420px,46vw,660px)}.ym img{height:clamp(520px,64vw,980px)}@media(max-width:760px){.fi2 img{height:420px}.ym img{height:560px}}
