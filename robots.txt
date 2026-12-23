@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://laurapociello.com/sitemap.xml

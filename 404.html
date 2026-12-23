@@ -1,75 +1,11 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>404 — Página no encontrada · Laura Pociello</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400&display=swap" rel="stylesheet">
-  <style>
-    :root { --bg:#191a2e; --red:#e63440; --white:#f0eee8; --muted:#8b8fa8; }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: 'Inter', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 48px 24px;
-    }
-    .wrap { max-width: 480px; }
-    .num {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(80px, 20vw, 160px);
-      font-weight: 800;
-      line-height: 1;
-      background: linear-gradient(90deg, #e63440, #ff7b86, #ffd4d7, #ff7b86, #e63440);
-      background-size: 250% auto;
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: shimmer 4s ease infinite;
-    }
-    @keyframes shimmer {
-      0% { background-position: 0% center; }
-      100% { background-position: 250% center; }
-    }
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      margin: 16px 0 8px;
-    }
-    p { color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 32px;
-      background: var(--red);
-      color: var(--white);
-      padding: 14px 28px;
-      font-family: 'Syne', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      text-decoration: none;
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
-      transition: background .2s, transform .15s;
-    }
-    .btn:hover { background: #ff4550; transform: translateY(-2px); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="num">404</div>
-    <h1>Página no encontrada</h1>
-    <p>Parece que esta página se ha perdido en el proceso creativo. Volvamos al inicio.</p>
-    <a href="/" class="btn">Volver al portfolio →</a>
-  </div>
-</body>
-</html>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página no encontrada | Laura Pociello</title><meta name="robots" content="noindex"><link rel="stylesheet" href="/css/letras.css"><style>#pared{position:absolute;inset:0;}#muro{width:100%;height:100%;display:block}.vaso{touch-action:pan-y}.vaso .paso{justify-content:flex-end;padding-bottom:5vh}.vaso .paso>*{max-width:min(54vw,780px)}.vaso .paso h2{font-size:clamp(2rem,3.9vw,4.2rem)}.vaso .paso h2{color:#fff}.vaso .paso h2,.vaso .paso p:not(.sw){background:#1d1a1f;padding:.12em .3em;margin-left:-.1em}.vaso .paso p:not(.sw){padding:.7em 1em;margin-top:10px}.sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sw button.t{width:48px;height:48px;border-radius:50%;border:4px solid #1d1a1f;background:var(--c);cursor:pointer;padding:0;transition:transform .25s}.sw button.t[aria-pressed=true]{transform:scale(1.18);border-color:#fff}@media(max-aspect-ratio:1/1){.vaso .paso>*{max-width:100%}.vaso .paso{padding-bottom:3vh}.sw .btn{min-height:48px;padding:0 18px}}</style><style>:root{--f:Montserrat,system-ui,sans-serif}body{margin:0;height:100svh;overflow:hidden;background:#ffc531;font:600 18px/1.4 Inter,system-ui,sans-serif}#pared,#muro{position:fixed;inset:0;width:100%;height:100%}main{position:fixed;z-index:3;left:clamp(16px,6vw,100px);bottom:5vh;color:#fff}h1{font:900 clamp(1.8rem,3.6vw,3.8rem)/1 var(--f);letter-spacing:-.045em;background:#1d1a1f;padding:.15em .3em;margin:0 0 10px;width:fit-content}p{background:#1d1a1f;padding:.6em .9em;margin:0 0 14px;width:fit-content}.btn{min-height:48px;padding:0 20px;border-radius:99px;border:0;background:#1d1a1f;color:#fff;font:800 1rem var(--f);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}</style></head><body><div id="pared"><canvas id="muro"></canvas></div><main><h1>Aquí no hay nada. Pinta algo</h1><p>La página se ha perdido, pero la pared es tuya.</p><div class="sw" id="sw"></div><p style="background:none;padding:12px 0 0"><a class="btn" href="/">Volver al inicio</a></p></main><script>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],LP={act:"vaso",sy:{vaso:0}};/* pared de espray */
+{const c=$('#muro'),g=c.getContext('2d'),col=['#e63946','#35b8dc','#f1faf0','#ff5fa2','#1d1a1f'];let co=0,w=0,h=0,u=null,got=[],hue=true;
+$('#sw').innerHTML=col.map((x,i)=>`<button class="t" style="--c:${x}" aria-pressed="${!i}" aria-label="${['Rojo','Azul','Blanco','Rosa','Negro'][i]}"></button>`).join('')+'<button class="btn" id="lim">Limpiar</button>';$$('#sw .t').forEach((b,i)=>b.onclick=()=>{co=i;$$('#sw .t').forEach((y,j)=>y.setAttribute('aria-pressed',j===i))});
+const muro=()=>{w=c.width=innerWidth;h=c.height=innerHeight;g.fillStyle='#ffc531';g.fillRect(0,0,w,h);const L=Math.max(70,w/16),A=L*.42;for(let y=0,f=0;y<h;y+=A,f++)for(let x=-(f%2)*L/2;x<w;x+=L){g.fillStyle=`rgba(${Math.random()<.5?'255,255,255':'120,70,0'},${Math.random()*.1})`;g.fillRect(x+2,y+2,L-4,A-4)}g.fillStyle='#a8790055';for(let y=0,f=0;y<h;y+=A,f++){g.fillRect(0,y-1,w,3);for(let x=-(f%2)*L/2;x<w;x+=L)g.fillRect(x-1,y,3,A)}
+const s=Math.min(w*.4,h*.5);g.save();g.translate(w*(innerWidth<innerHeight?.5:.4),innerWidth<innerHeight?h*.23:h*.37);g.rotate(-.05);g.textAlign='center';g.textBaseline='middle';g.font=`900 ${s}px Montserrat,sans-serif`;g.lineJoin='round';for(const[t,y]of[['404',0]]){g.shadowColor='#1d1a1f88';g.shadowBlur=26;g.lineWidth=s*.2;g.strokeStyle='#1d1a1f';g.strokeText(t,0,y*s);g.shadowBlur=0;g.fillStyle='#fffaf0';g.fillText(t,0,y*s)}g.restore();for(let i=0;i<9;i++)got.push({x:w*(.2+Math.random()*.6),y:innerWidth<innerHeight?h*.3:h*.55,l:40+Math.random()*120,c:'#1d1a1f',r:2+Math.random()*3});const k=co;for(const[x,y,q]of[[.08,.16,1],[.93,.86,0],[.9,.14,3]]){co=q;for(let i=0;i<60;i++)pss(w*x+(Math.random()-.5)*150,h*y+(Math.random()-.5)*110)}co=k};
+const pss=(x,y)=>{const r=Math.max(20,w/50),q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col[co]+'b0');q.addColorStop(.6,col[co]+'50');q.addColorStop(1,col[co]+'00');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2);g.fillStyle=col[co];for(let i=0;i<14;i++){const a=Math.random()*6.283,d=r*(.5+Math.random()*1.2);g.fillRect(x+Math.cos(a)*d,y+Math.sin(a)*d,1.8,1.8)}if(Math.random()<.035)got.push({x,y,l:30+Math.random()*130,c:col[co],r:1.5+Math.random()*3})};
+document.fonts.load('900 80px Montserrat').finally(muro);let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!==an){an=innerWidth;muro()}});$('#lim').onclick=()=>{got=[];muro()};
+addEventListener('pointermove',e=>{if(LP.act!=='vaso'||e.target.closest('button,a')){u=null;return}const x=e.clientX,y=e.clientY;if(u){const d=Math.hypot(x-u.x,y-u.y),n=Math.max(1,d/8|0);if(d<400)for(let i=1;i<=n;i++)pss(u.x+(x-u.x)*i/n,u.y+(y-u.y)*i/n)}u={x,y}});addEventListener('pointerdown',e=>{if(LP.act==='vaso'&&!e.target.closest('button,a'))for(let i=0;i<16;i++)pss(e.clientX+(Math.random()-.5)*34,e.clientY+(Math.random()-.5)*34)});addEventListener('pointerup',()=>u=null);
+(function f(){requestAnimationFrame(f);const s=LP.sy.vaso;$('#pared').style.transform=`translateY(${s*100}vh)`;$('#pared').style.visibility=Math.abs(s)<1.02?'visible':'hidden';if(Math.abs(s)<1)got=got.filter(d=>{g.fillStyle=d.c;g.beginPath();g.arc(d.x,d.y,d.r,0,7);g.fill();d.y+=1.3;return(d.l-=1.3)>0})})()}
+}
+</script></body></html>
