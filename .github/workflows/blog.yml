@@ -1,0 +1,39 @@
+name: Blog programado
+
+# Cada mañana publica las entradas de _cola/ a las que ya les ha llegado la fecha:
+# las pasa a blog/, las añade a blog/index.html y las apunta en sitemap.xml.
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: blog-programado
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publicar las entradas con fecha de hoy o anterior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" web
+          cd web
+          [ -f _cola/publica.py ] || { echo "Todavia no hay cola"; exit 0; }
+          python3 _cola/publica.py
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Blog: entrada programada"
+            git push
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "No se pudo pedir la publicacion"
+          else
+            echo "Hoy no toca publicar nada"
+          fi
